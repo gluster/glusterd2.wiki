@@ -1,3 +1,5 @@
+> This guide is based on Heketi's development guide
+
 # New to Go?
 GlusterD-2.0 is written in Go and if you are new to the language, it is *highly* encouraged you take [A Tour of Go](http://tour.golang.org/welcome/1).
 
