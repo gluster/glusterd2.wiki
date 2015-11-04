@@ -29,7 +29,7 @@ The _peers_ endpoint will be used to manage peers in the cluster. All _peers_ en
 - **Status code**: `201`
 - **Parameters** :  None
 - **Request body**:
-	- *addresses* : An array of strings. Gives a list of addresses by which the new host can be contacted. The addresses can be FQDNs, short-names or IP addresses. At least 1 address is required
+    - *addresses* : An array of strings. Gives a list of addresses by which the new host can be contacted. The addresses can be FQDNs, short-names or IP addresses. At least 1 address is required
 	- *name* : A string, optional. The name to be used for the peer. This name can be used to refer to the peer in other commands. If not given, the first address in the addresses array will be used as the name.
 	- Example : 
 ```json
@@ -100,24 +100,100 @@ The _volumes_ endpoints will be used to manage volumes in the cluster. All _volu
 - **Status code** : `201`
 - **Parameters** : *None*
 - **Request body** :
-- **Response body** :
+    - *name* : A string. Name of the volume
+    - *stripe* :  An integer, optional. Represents the stripe count for a stripe volume
+    - *replica* : An integer, optional. Represents the replica count for a replicate volume. Default to be 1
+    - *arbiter* : An integer, optional. Represents the arbiter count for an arbiter volume
+    - *disperse-data* : An integer, optional. Represents the disperse-data count for a dispersed volume
+    - *disperse-redundancy* : An integer, optional. Represents the redundancy count for a dispersed volume
+    - *transport* : A string, optional. Represents the transport type (TCP/RDMA/Both). Default to be TCP
+    - *bricks* : An array of strings. Holds list of bricks to be configured for the volume. The semantics of a brick is maintained in the form of IP:brickpath
+    - *force* : A boolean, optional. Represents a flag when set to true bypasses certain validations and forces to create the volume
+    - Example : 
+```json
+{
+    "name": "test-vol",
+    "replica" : 2,
+    "bricks": [
+        "x.x.x.x:/home/bricks/b1",
+        "y.y.y.y:/home/bricks/b2"
+    ],
+    
+}
+``` 
+- **Response body** : A JSON object of a volume. For details please refer *Get volume*
 
 #### Get volume
 - **Method** : `GET`
-- **Endpoint**: `/volumes/{id}`
-- **Status code** : `201`
+- **Endpoint**: `/volumes/{name}`
+- **Status code** : `200`
 - **Parameters** :
-	- `id` : Name or ID of volume
+	- `id` : Name of the volume
 - **Request body** : *Empty*
 - **Response body** :
-
+    - *id* : A string. UUID of the volume
+    - *name* :  A string. Name of the volume
+    - *type* : A string. Type of the volume which is any of the following
+        - Distribute
+        - Stripe
+        - Striped-Replicate
+        - Disperse
+        - Tier
+        - Distributed-Stripe
+        - Distributed-Replicate
+        - Distributed-Striped-Replicate
+        - Distributed-Disperse
+    - *stripe* :  An integer. Represents the stripe count for a stripe volume 
+    - *replica* : An integer. Represents the replica count for a replicate volume
+    - *arbiter* : An integer. Represents the arbiter count for an arbiter volume
+    - *disperse-data* : An integer. Represents the disperse-data count for a dispersed volume
+    - *disperse-redundancy* : An integer. Represents the redundancy count for a dispersed volume    
+    - *transport* : A string, transport type of the volume 
+    - *options* : A map of key value strings. Represents volume tunables
+    - *status* : A string. Status of the volume either "Created" or "Started" or "Stopped"
+    - *version* : An integer. Version of the volume, internal to GlusterD
+    - *checksum* : An integer. md5 checksum value of the volume configuration, internal to GlusterD
+    - *bricks* : An array of strings. Represents each brick with following details:
+        - *id* : A string. UUID of the peer to which this brick belongs
+        - *hostname* : A string. Host/IP of the brick
+        - *path* : A string. Path of the brick
+    - Example : 
+```json
+{
+    "id": "0bef87b3-82ba-11e5-9d59-3c970e9eb10d"
+    "name": "test-vol",
+    "type": "Distribute",
+    "stripe": 0,
+    "replica" : 0,
+    "arbiter" : 0,
+    "disperse-data": 0,
+    "disperse-redundancy": 0,
+    "transport": "TCP"
+    "options":{},
+    "status": "Created",
+    "checksum": 12345,
+    "version": 1,
+    "bricks": [
+        {
+            "id": "e5c26603-82bf-11e5-9d59-3c970e9eb10d",
+            "hostname": "x.x.x.x"
+            "path": "/gluster/brick1",
+        },
+        {
+            "id": "06c47cc3-82c0-11e5-9d59-3c970e9eb10d",
+            "hostname": "y.y.y.y"
+            "path": "/gluster/brick2",
+        }
+    ]
+}
+```
 #### Get volumes
 - **Method** : `POST`
 - **Endpoint**: `/volumes/`
-- **Status code** : `201`
+- **Status code** : `200`
 - **Parameters** : *None*
 - **Request body** : *Empty*
-- **Response body** :
+- **Response body** : An array of JSON objects of a volume. For details of each object refer *Get volume*.
 
 #### Start volume
 - **Method** : `POST`
