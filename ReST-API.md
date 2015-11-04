@@ -169,7 +169,7 @@ The _volumes_ endpoints will be used to manage volumes in the cluster. All _volu
     "disperse-data": 0,
     "disperse-redundancy": 0,
     "transport": "TCP"
-    "options":{},
+    "options": {},
     "status": "Created",
     "checksum": 12345,
     "version": 1,
