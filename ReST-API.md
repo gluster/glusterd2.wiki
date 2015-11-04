@@ -198,7 +198,7 @@ The _volumes_ endpoints will be used to manage volumes in the cluster. All _volu
 #### Start volume
 - **Method** : `POST`
 - **Endpoint**: `/volumes/{id}/start`
-- **Status code** : `200`
+- **Status code** : `204`
 - **Parameters** :
 	- `id`: Name or ID of volume
 - **Request body** : *Empty*
@@ -207,7 +207,7 @@ The _volumes_ endpoints will be used to manage volumes in the cluster. All _volu
 #### Stop volume
 - **Method** : `POST`
 - **Endpoint**: `/volumes/{id}/stop`
-- **Status code** : `200`
+- **Status code** : `204`
 - **Parameters** :
 	- `id` : Name or ID of volume
 - **Request body** :
