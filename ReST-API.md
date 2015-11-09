@@ -8,20 +8,40 @@ The API will use a stateless authentication model using JSON web tokens. This wi
 > This is still tentative
 
 ## API
+This is the first version of the GD2 ReST API, API_VERSION is **1**.
+
 GD2 uses JSON as its data serialization format. XML support is not planned initially.
 
 Most APIs use the following methods on the URIs:
+- URIs in the form of `/<version>/<ReST endpoint>/{id}`
+- Requests and responses in JSON format
+- `POST`: Send data to GD2 where the body has data described in JSON format.
+- `GET`: Retrieve data from GD2 where the body has data described in JSON format.
+- `DELETE`: Deletes the specified object from GD2.
+- The HTTP content-type for all requests and responses will be `application/json`.
 
-URIs in the form of `/<ReST endpoint>/{id}`
-Responses and requests are in JSON format
-POST: Send data to GD2 where the body has data described in JSON format.
-GET: Retrieve data from GD2 where the body has data described in JSON format.
-DELETE: Deletes the specified object from GD2.
+### Version
+All the endpoints defined below will be prefixed with `/v<API_VERSION>` unless otherwise mentioned.
 
-The HTTP content-type for all requests and responses will be `application/json`.
+#### Get version
+Returns the GlusterD and API versions.
+- **Method** : `GET`
+- **Endpoint** : `/version` _will not be prefixed_
+- **Request** : _Empty_
+- **Response** :
+	- **Status code** : `200 OK`
+	- **Body** :
+		- *glusterd-version* : A string. The GlusterD-2.0 version
+		- *api-version* : A string. The ReST API version
+		- *Example* :
+```json
+{
+    "glusterd-version": "dev",
+    "api-version": "1"
+}
+```
 
-> NOTE: The  APIs described only define the responses of successful request. Failed requests will follow a common response format, and have been defined later
-
+> NOTE: The  APIs described only define the responses of successful request. Failed requests will follow a common response format, and have been defined later.
 
 ### Peers
 The _peers_ endpoint will be used to manage peers in the cluster. All _peers_ endpoints will have the prefix `/peers/`.
