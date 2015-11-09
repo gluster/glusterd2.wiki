@@ -10,7 +10,7 @@ The API will use a stateless authentication model using JSON web tokens. This wi
 ## API
 GD2 uses JSON as its data serialization format. XML support is not planned initially.
 
-Most APIs use use the following methods on the URIs:
+Most APIs use the following methods on the URIs:
 
 URIs in the form of `/<ReST endpoint>/{id}`
 Responses and requests are in JSON format
