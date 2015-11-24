@@ -8,7 +8,7 @@ The API will use a stateless authentication model using JSON web tokens. This wi
 > This is still tentative
 
 ## API
-This is the first version of the GD2 ReST API, API_VERSION is **1**.
+This is the first version of the GD2 ReST API, APIVERSION is **1**. All the endpoints defined below will be prefixed with `/v<API_VERSION>` unless otherwise mentioned.
 
 GD2 uses JSON as its data serialization format. XML support is not planned initially.
 
@@ -20,8 +20,8 @@ Most APIs use the following methods on the URIs:
 - `DELETE`: Deletes the specified object from GD2.
 - The HTTP content-type for all requests and responses will be `application/json`.
 
-### Version
-All the endpoints defined below will be prefixed with `/v<API_VERSION>` unless otherwise mentioned.
+### Meta
+The APIs are used to get some meta information about GD2 and the cluster itself.
 
 #### Get version
 Returns the GlusterD and API versions.
@@ -41,6 +41,15 @@ Returns the GlusterD and API versions.
 }
 ```
 
+#### Get info
+Returns some information about the cluster
+- **Method** : `GET`
+- **Endpoint** : `/info` _will not be prefixed_
+- **Request** : _Empty_
+- **Response** :
+  - **Status code** : `200 OK`
+  - **Body** : ***TBD***
+
 > NOTE: The  APIs described only define the responses of successful request. Failed requests will follow a common response format, and have been defined later.
 
 ### Peers
@@ -54,7 +63,7 @@ The _peers_ endpoint will be used to manage peers in the cluster. All _peers_ en
 	- **Body**:
 	    - *addresses* : An array of strings. Gives a list of addresses by which the new host can be contacted. The addresses can be FQDNs, short-names or IP addresses. At least 1 address is required
 		- *name* : A string, optional. The name to be used for the peer. This name can be used to refer to the peer in other commands. If not given, the first address in the addresses array will be used as the name.
-		- Example : 
+		- Example :
 ```json
 {
     "addresses": [
@@ -109,7 +118,7 @@ The _peers_ endpoint will be used to manage peers in the cluster. All _peers_ en
 	- **Body** : *Empty*
 - **Response**:
 	- **Status code** : `200 OK`
-	- **Body** : An array of JSON objects of a peer. For details of each object refer *Get peer*.
+	- **Body** : An array of peer information JSON objects. For details of the peer information object refer *Get peer*.
 
 #### Detach peer
 - **Method** : `DELETE`
@@ -130,7 +139,7 @@ The _volumes_ endpoints will be used to manage volumes in the cluster. All _volu
 - **Endpoint**: `/volumes/`
 - **Request**:
 	- **Parameters** : *None*
-	- **Request body** :
+	- **Body** :
 	    - *name* : A string. Name of the volume
 	    - *stripe* :  An integer, optional. Represents the stripe count for a stripe volume
 	    - *replica* : An integer, optional. Represents the replica count for a replicate volume. Default to be 1
@@ -139,8 +148,12 @@ The _volumes_ endpoints will be used to manage volumes in the cluster. All _volu
 	    - *disperse-redundancy* : An integer, optional. Represents the redundancy count for a dispersed volume
 	    - *transport* : A string, optional. Represents the transport type (TCP/RDMA/Both). Default to be TCP
 	    - *bricks* : An array of strings. Holds list of bricks to be configured for the volume. The semantics of a brick is maintained in the form of IP:brickpath
-	    - *force* : A boolean, optional. Represents a flag when set to true bypasses certain validations and forces to create the volume
-    - Example : 
+	    - *flags* : A JSON object with string-boolean key-value pairs, optional. The keys are flags and the values are their state. The default value is false.
+        - Available flags
+          - "reuse_bricks"
+          - "allow_root_dir"
+          - <need to add others we introduce>
+    - Example :
 ```json
 {
     "name": "test-vol",
@@ -149,19 +162,18 @@ The _volumes_ endpoints will be used to manage volumes in the cluster. All _volu
         "x.x.x.x:/home/bricks/b1",
         "y.y.y.y:/home/bricks/b2"
     ],
-    
 }
-``` 
+```
 - **Response**:
 	- **Status code** : `201`
 	- **Body** : A JSON object of a volume. For details please refer *Get volume*
 
 #### Get volume
 - **Method** : `GET`
-- **Endpoint**: `/volumes/{name}`
+- **Endpoint**: `/volumes/{id}`
 - **Request**:
 	- **Parameters** :
-		- `id` : Name of the volume
+		- `id` : ID of the volume. The name of the volume is also accepted.
 	- **Body** : *Empty*
 - **Response**:
 	- **Status code**: `200 OK`
@@ -178,12 +190,12 @@ The _volumes_ endpoints will be used to manage volumes in the cluster. All _volu
 	        - Distributed-Replicate
 	        - Distributed-Striped-Replicate
 	        - Distributed-Disperse
-	    - *stripe* :  An integer. Represents the stripe count for a stripe volume 
+	    - *stripe* :  An integer. Represents the stripe count for a stripe volume
 	    - *replica* : An integer. Represents the replica count for a replicate volume
 	    - *arbiter* : An integer. Represents the arbiter count for an arbiter volume
 	    - *disperse-data* : An integer. Represents the disperse-data count for a dispersed volume
-	    - *disperse-redundancy* : An integer. Represents the redundancy count for a dispersed volume    
-	    - *transport* : A string, transport type of the volume 
+	    - *disperse-redundancy* : An integer. Represents the redundancy count for a dispersed volume
+	    - *transport* : A string, transport type of the volume
 	    - *options* : A map of key value strings. Represents volume tunables
 	    - *status* : A string. Status of the volume either "Created" or "Started" or "Stopped"
 	    - *version* : An integer. Version of the volume, internal to GlusterD
@@ -192,7 +204,7 @@ The _volumes_ endpoints will be used to manage volumes in the cluster. All _volu
 	        - *id* : A string. UUID of the peer to which this brick belongs
 	        - *hostname* : A string. Host/IP of the brick
 	        - *path* : A string. Path of the brick
-	    - Example : 
+	    - Example :
 ```json
 {
     "id": "0bef87b3-82ba-11e5-9d59-3c970e9eb10d"
