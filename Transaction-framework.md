@@ -47,6 +47,6 @@ When following the common template, a transaction will occur as follows.
 6. the initiator node unlocks the locked object
 
 If any of the above fail (except unlock) fail, the transaction is aborted.
-If 1 or 2 fail, the transaction is aborted immediately.
-If 3 fails, unlock is done and transaction is aborted.
-If 4 or 5 fail, the rollback function is run on all nodes and followed by unlocking and the transaction is aborted.
+- If 1 or 2 fail, the transaction is aborted immediately.
+- If 3 fails, unlock is done and transaction is aborted.
+- If 4 or 5 fail, the rollback function is run on all nodes and followed by unlocking and the transaction is aborted.
