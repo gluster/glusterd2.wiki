@@ -71,6 +71,8 @@ The new transaction framework will be built around the central store. The new tr
 
 The above 2 changes will help keep the transaction framework simple and fast.
 
+More details can be found at [[Transaction-framework]].
+
 ## Feature pluggability
 
 To ease integration of GlusterFS features into GD2 and to reduce the maintenance effort, GD2 will provide a pluggable interface. This interface will allow new features to integrate with GD2, without the feature developers having to modify GD2. This interface will mainly be targetted for filesystem features, that wouldn't require a large amount of change to management code. The interface will aim to provide the ability to,
