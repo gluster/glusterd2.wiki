@@ -23,7 +23,13 @@ For more information about working with Github and Go please visit [blog.campoy.
 Our favorite editor is Vim using the vim-go plugin, but there are many others.  Please see [Geekmonkey.org](http://geekmonkey.org/2012/09/comparison-of-ides-for-google-go/) for an introduction to Go editors.
 
 ## Building GlusterD-2.0
-GlusterD-2.0 uses vendored packages and requires Go1.5 as we use GO15VENDOREXPERIMENT. Before building GlusterD-2.0, the vendored packages need to be synced. We use [glide](https://github.com/Masterminds/glide) to vendor packages. To install glide and other requirements, run the `scripts/install-reqs.sh` script. To sync the vendored packages, run `make vendor-update`.
+GlusterD-2.0 uses vendored packages and requires Go1.5 as we use GO15VENDOREXPERIMENT.
+
+We use [glide](https://github.com/Masterminds/glide) to vendor packages.
+To install glide and other requirements, run the `scripts/install-reqs.sh` script.
+
+Before building GlusterD-2.0, the vendored packages need to be synced.
+To sync the vendored packages, run `make vendor-update`.
 
 To build GlusterD-2.0 run `make` or to install run `make install`.
 
