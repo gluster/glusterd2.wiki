@@ -242,7 +242,15 @@ The _volumes_ endpoints will be used to manage volumes in the cluster. All _volu
 	- **Body** : *Empty*
 - **Response** :
 	- **Status code** : `200 OK`
-	- **Body** : An array of JSON objects of a volume. For details of each object refer *Get volume*.
+	- **Body** : A string-string JSON map, with volume-id as key and volume name as value.
+    - Example :
+```json
+{
+  "0bef87b3-82ba-11e5-9d59-3c970e9eb10d": "test-vol",
+  "eb6aaea1-1689-4a45-8dbf-d4c98f76d9c5": "vol1"
+}
+```
+
 
 #### Start volume
 - **Method** : `POST`
