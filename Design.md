@@ -73,6 +73,22 @@ The above 2 changes will help keep the transaction framework simple and fast.
 
 More details can be found at [[Transaction-framework]].
 
+## RPC communication
+
+GD2 is going to implement a new cross language RPC framework using [protobuf](https://github.com/google/protobuf). A PoC golang package has been already implemented [here](https://github.com/kshlm/pbrpc). This will be used in communication between GlusterD and GlusterD/Glusterfsd deamons. Clients to bricks and vice versa will still follow the old way of xdr based sun rpc implementation. 
+
+GD2 is going to have the RPC hierarchy in the following manner
+```
+GD2
+|       |-  client
+|- rpc -| - server
+|       | - services
+
+server/ -> would contain the code necessary to create and manage a listener and methods to register services
+client/ -> would contain code necessary to establish and manage client connections and methods to send requests
+services/ -> would contain the actual services. The services and the handler functions would be defined here
+```
+
 ## Feature pluggability
 
 To ease integration of GlusterFS features into GD2 and to reduce the maintenance effort, GD2 will provide a pluggable interface. This interface will allow new features to integrate with GD2, without the feature developers having to modify GD2. This interface will mainly be targetted for filesystem features, that wouldn't require a large amount of change to management code. The interface will aim to provide the ability to,
