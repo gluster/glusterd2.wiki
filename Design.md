@@ -80,9 +80,9 @@ GD2 is going to implement a new cross language RPC framework using [protobuf](ht
 GD2 is going to have the RPC hierarchy in the following manner
 ```
 GD2
-|       |-  client
-|- rpc -| - server
-|       | - services
+|       |- client
+|- rpc -|- server
+|       |- services
 
 server/ -> would contain the code necessary to create and manage a listener and methods to register services
 client/ -> would contain code necessary to establish and manage client connections and methods to send requests
