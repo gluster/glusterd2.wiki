@@ -6,20 +6,11 @@ We use [glide](//github.com/Masterminds/glide) to perform the actual package ven
 
 ## Glide requirements
 
-GD2 requires at least glide-0.8.2 to vendor packages.
-
-glide-0.8 introduced recursive vendoring and lock files,
-both which are currently in use by GD2.
-glide-0.8.2 had some fixes to the hashes used in the lock file.
-
-Recursive vendoring is required as we don't get ability to easily pin packages using the lockfile otherwise.
-
-There is [PR](//github.com/Masterminds/glide/pull/196) open on glide to implement lockfiles for non-recursive vendoring.
-This will help speed up vendoring process for GD2.
+GD2 requires at least glide-0.9 to vendor packages.
 
 ## Installing Glide
 
-Run `scripts/install-reqs.sh` to install the correct version of glide.
+Run `scripts/install-reqs.sh` to install the correct version of glide. This will install glide into `$GOPATH/bin`.
 
 ## Installing vendored packages
 After cloning the GD2 repo, to install the vendored packages, run `make vendor-update`.
