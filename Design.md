@@ -123,7 +123,7 @@ Operating version (or op-version) is used to prevent troubles caused by running 
 
 ### Developer/User documentation
 
-More focus will be given on improving the documentation for both users and developmeners. GD2 code will follow Go documentation practices and include proper documentation inline. This documentation can be easily extracted and hosted using the `godoc` tool.
+More focus will be given on improving the documentation for both users and developers. GD2 code will follow Go documentation practices and include proper documentation inline. This documentation can be easily extracted and hosted using the `godoc` tool.
 
 ## Upgrades & Backward Compatibility
 
