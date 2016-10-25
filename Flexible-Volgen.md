@@ -134,3 +134,9 @@ Generation of these graphs can be implemented separately from GD2. Some possible
 When GD2 forms the _template graph_, it will also create a table of volume options which is a combination of all the options read from the _config files_. This table will be used to assign the correct options to the correct translator.
 
 Ensuring that all options are prefixed by their translator names only, should ensure that no options can be duplicated.
+
+### Prototype
+
+A prototype implementation of this design has been started at [kshlm/glusterd2-volgen][1]. The implementation may have additions to and/or divergence from the design. This wiki will be kept updated with the changes to the design as quickly as possible.
+
+[1]: https://github.com/kshlm/glusterd2-volgen/tree/volgen-systemd-style
