@@ -13,7 +13,7 @@ This method requires [Vagrant](https://www.vagrantup.com/) and [Docker](https://
 - Download the [Vagrantfile](https://github.com/gluster/glusterd2/raw/master/extras/test-env/Vagrantfile) into a directory and `cd` into the directory
 _OR_
 - If you have the GD2 git repo on your system, `cd` into `extras/test-env` inside the repo.
-- Run `vagrant up --provider docker`. This launches 4 containers named `gd2test-{1..4}`.
+- Run `vagrant up --provider docker`. This launches 4 containers named _gd2test-{1..4}_.
 - SSH into the container using `vagrant ssh <name>`
 
 > _Vagrant only downloads the latest docker image the first time a `vagrant up` is done. It does not keep the image updated. If you have already used this method before for previous releases, you need to ensure you run `docker pull gluster/glusterd2-dev` after every release to get the latest image._
