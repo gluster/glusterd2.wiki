@@ -40,7 +40,7 @@ Here is a guide on how to work on a new patch.  In this example, we will work on
 1. `git pull`
 1. `git checkout -b hellopatch`
 
-Do your work here and commit.  Make sure to add unit tests to test your work. To run the unit tests, you can type `go test -v ./...` from the top of the tree. Once you are ready to push, you will type the following:
+Do your work here and commit.  Make sure to add unit tests to test your work. To run the unit tests, you can run `make test` from the top of the tree. Once you are ready to push, you will type the following:
 
 1. `git push github hellopatch`
 
