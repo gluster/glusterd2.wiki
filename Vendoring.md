@@ -1,7 +1,7 @@
 # Vendoring dependencies
 
 GD2 makes use of the [Go 1.5 vendoring experiment](https://golang.org/s/go15vendor).
-We use [glide](//github.com/Masterminds/glide) to perform the actual package vendoring.
+We use [glide](https://glide.sh) to perform the actual package vendoring.
 
 
 ## Glide requirements
