@@ -8,7 +8,7 @@ GlusterD-2.0 is written in Go and if you are new to the language, it is *highly*
 ## Workspace Setup
 
 1. Fork the GlusterD-2.0 Github project
-1. Download latest Go to your system. Atleast Go1.5 is required.
+1. Download latest Go to your system. Atleast Go1.7 is required.
 1. Setup your [GOPATH](http://www.g33knotes.org/2014/07/60-second-count-down-to-go.html) environment.
 1. Type: `go get -d github.com/gluster/glusterd2`. This will just download the source and not build it.
 
