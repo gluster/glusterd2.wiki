@@ -1,12 +1,8 @@
 # Vendoring dependencies
 
-GD2 makes use of the [Go 1.5 vendoring experiment](https://golang.org/s/go15vendor).
-We use [glide](https://glide.sh) to perform the actual package vendoring.
+GD2 depends on (imports) various external Go packages. Using local copies of external dependencies to satisfy imports of those dependencies is often referred to as **vendoring**.
 
-
-## Glide requirements
-
-GD2 requires at least glide-0.9 to vendor packages.
+We use [glide](https://github.com/Masterminds/glide) which is a tool for managing the [vendor directory](https://golang.org/cmd/go/#hdr-Vendor_Directories).
 
 ## Installing Glide
 
@@ -26,7 +22,8 @@ For example,
 `glide get github.com/Sirupsen/logrus#v0.8.7`
 
 Commit both the updated `glide.yaml` and `glide.lock` files.
-Never commit the `vendor/` directory.
+
+**Never commit** the `vendor/` directory.
 
 ## Removing vendored packages
 
