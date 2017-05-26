@@ -10,7 +10,7 @@ The API will use a stateless authentication model using JSON web tokens. This wi
 ## API
 This is the first version of the GD2 ReST API, APIVERSION is **1**. All the endpoints defined below will be prefixed with `/v<API_VERSION>` unless otherwise mentioned.
 
-GD2 uses JSON as its data serialization format. XML support is not planned initially.
+GD2 uses JSON as its data serialization format.
 
 Most APIs use the following methods on the URIs:
 - URIs in the form of `/<version>/<ReST endpoint>/{id}`
