@@ -1,13 +1,16 @@
 ## Overview
-The main communication interface with GlusterD-2.0 (GD2) will be a HTTP ReST interface. This interface will be made use of by the GD2 CLI, and will also be available for external consumers to use.
+The main communication interface with GlusterD-2.0 (GD2) is the HTTP ReST interface. This interface will be made use of by the GD2 CLI, and will also be available for external consumers to use.
 
-GD2 will provide ReST interfaces for the management of peers, management of volumes, local-GlusterD management, interfaces for monitoring (events) and long-running asynchronous operations.
+GD2 will provide ReST interfaces for the management of peers, management of volumes, local-GlusterD management, interfaces for monitoring (events) and possible long-running asynchronous operations.
 
 ## Authentication
 The API will use a stateless authentication model using JSON web tokens. This will be based on the [Heketi authentication model][1].
 > This is still tentative
 
 ## API
+
+**NOTE**: These APIs are incomplete.
+
 This is the first version of the GD2 ReST API, APIVERSION is **1**. All the endpoints defined below will be prefixed with `/v<API_VERSION>` unless otherwise mentioned.
 
 GD2 uses JSON as its data serialization format.
