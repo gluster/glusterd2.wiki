@@ -1,9 +1,9 @@
 # Transaction framework
 
-The transaction framework will ensure that a given set of actions will be performed in order, one after another, on the required peers of the cluster.
+The transaction framework ensures that a given set of actions will be performed in order, one after another, on the required peers of the cluster.
 
-The new transaction framework will be built around the central store.
-A GD2 transaction will have the following characteristics,
+The new transaction framework is built around the central store (etcd).
+A GD2 transaction will have the following characteristics:  
 
 1. actions will only be performed where required, instead of being done across the whole cluster
 2. final committing into the store will only be done by the node where the transaction was initiated, instead of being done on all nodes.
