@@ -16,6 +16,7 @@ Glusterd2 is written in Go and if you are new to the language, it is **highly** 
 1. Fork the [glusterd2 repo](https://github.com/gluster/glusterd2) on Github.  
 1. Add your fork as a git remote:  
    `$ git remote add fork https://github.com/<your-github-username>/glusterd2`
+1. Run `$ ./scripts/install-reqs.sh`
 
 >  Editors: Our favorite editor is vim with the [vim-go](https://github.com/fatih/vim-go) plugin, but there are many others like [vscode](https://github.com/Microsoft/vscode-go).
 
