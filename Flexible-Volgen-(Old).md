@@ -1,3 +1,5 @@
+> NOTE: The information on this page may be outdated. This is archived for historical reference.
+
 # Flexible volgen
 
 Volgen is the part of GlusterD that generates the volume graphs for a GlusterFS volume and other related services like the Gluster-NFS server, self-heal daemon etc.
