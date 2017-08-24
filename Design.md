@@ -39,26 +39,13 @@ The CLI application will be a ReST Client application talking over HTTP ResT int
 
 ### Centralized store
 
-The central store is the most important part of GD2. The central store will provide GD2 with a centralized location to save cluster data, and have it accessible from the whole cluster. The central store helps avoid the complex and costly transactions in use now. We choose to use an external, distributed-replicated key-value store as the centralized store instead of implementing in GD2. [etcd](https://coreos.com/etcd/) and [consul](https://www.consul.io) are two of the stores in consideration.
-
-### Bootstrapping and managing the centralized store
-
-The centralized stores needs to be bootstrapped and managed by GD2. Bootstrapping the central requires choosing the nodes to be used as servers. A discussion on how to do this happened [here](https://www.gluster.org/pipermail/gluster-devel/2015-September/046740.html).
-
-The summary of the discussion is that,
-- each GD2 will manage a private instance of it's own store server
-- on startup every GD2 will start the store in single-node mode
-- the GD2 admin will manually select the nodes which will be part of the central store during probing
-  - if the probed node is a central-store server, GD2 will shutdown its single-node store, and restart and add the store server to the store cluster.
-  - if the probed node is not a central-store server, GD2 will shutdown its single-node store and establish a client connection to the store cluster.
-
-The mechanisms of promotion and demotion of the nodes in the store cluster are still under discussion.
+The central store is the most important part of GD2. The central store will provide GD2 with a centralized location to save cluster data, and have it accessible from the whole cluster. The central store helps avoid the complex and costly transactions in use now. We choose to use an external, distributed-replicated key-value store as the centralized store instead of implementing in GD2. [etcd](https://coreos.com/etcd/) was our choice for central store.
 
 ### Transaction framework
 
-The transaction framework will ensure that a given set of actions will be performed in order, one after another, on the required peers of the cluster.
+The transaction framework ensures that a given set of actions will be performed in order, one after another, on the required peers of the cluster.
 
-The new transaction framework will be built around the central store. The new transaction framework will have 2 major differences to the existing frameworks,
+The new transaction framework is built around the central store. It has 2 major differences to the existing frameworks:  
 1. actions will only be performed where required, instead of being done across the whole cluster
 2. final committing of the results into the store will only be done by the node where the transaction was initiated
 
@@ -74,7 +61,7 @@ Glusterfs client processes and brick processes will communicate with GD2 using [
 
 ### Feature pluggability
 
-To ease integration of GlusterFS features into GD2 and to reduce the maintenance effort, GD2 will provide a pluggable interface. This interface will allow new features to integrate with GD2, without the feature developers having to modify GD2. This interface will mainly be targeted for filesystem features, that wouldn't require a large amount of change to management code. The interface will aim to provide the ability to,
+To ease integration of GlusterFS features into GD2 and to reduce the maintenance effort, GD2 will provide a pluggable interface. This interface will allow new features to integrate with GD2, without the feature developers having to modify core GD2. This interface will mainly be targeted for filesystem features, that wouldn't require a large amount of change to management code. The interface will aim to provide the ability to,
 
 - insert xlators into a volume graph
 - set options on xlators
@@ -105,6 +92,6 @@ More focus will be given on improving the documentation for both users and devel
 
 As GD2 moves to a new store format and a new transaction mechanism, rolling upgrades from old version and maintaining backwards compatibility with 3.x releases will not be possible. Upgrades will involve service disruption.
 
-Support will be provided for the migration of older configuration data to GD2, possibly in the form of helper scripts.
+Support may be provided for the migration of older configuration data to GD2, possibly in the form of helper scripts.
 
 A detailed discussion on this can be found [here](http://www.gluster.org/pipermail/gluster-devel/2015-October/046866.html).
