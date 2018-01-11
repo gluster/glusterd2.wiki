@@ -197,8 +197,6 @@ The _volumes_ endpoints will be used to manage volumes in the cluster. All _volu
 	    - *stripe* :  An integer. Represents the stripe count for a stripe volume
 	    - *replica* : An integer. Represents the replica count for a replicate volume
 	    - *arbiter* : An integer. Represents the arbiter count for an arbiter volume
-	    - *disperse-data* : An integer. Represents the disperse-data count for a dispersed volume
-	    - *disperse-redundancy* : An integer. Represents the redundancy count for a dispersed volume
 	    - *transport* : A string, transport type of the volume
 	    - *options* : A map of key value strings. Represents volume tunables
 	    - *status* : A string. Status of the volume either "Created" or "Started" or "Stopped"
@@ -211,15 +209,13 @@ The _volumes_ endpoints will be used to manage volumes in the cluster. All _volu
 	    - Example :
 ```json
 {
-    "id": "0bef87b3-82ba-11e5-9d59-3c970e9eb10d"
+    "id": "0bef87b3-82ba-11e5-9d59-3c970e9eb10d",
     "name": "test-vol",
     "type": "Distribute",
     "stripe": 0,
     "replica": 0,
     "arbiter": 0,
-    "disperse-data": 0,
-    "disperse-redundancy": 0,
-    "transport": "TCP"
+    "transport": "TCP",
     "options": {},
     "status": "Created",
     "checksum": 12345,
@@ -227,12 +223,12 @@ The _volumes_ endpoints will be used to manage volumes in the cluster. All _volu
     "bricks": [
         {
             "id": "e5c26603-82bf-11e5-9d59-3c970e9eb10d",
-            "hostname": "x.x.x.x"
+            "hostname": "x.x.x.x",
             "path": "/gluster/brick1",
         },
         {
             "id": "06c47cc3-82c0-11e5-9d59-3c970e9eb10d",
-            "hostname": "y.y.y.y"
+            "hostname": "y.y.y.y",
             "path": "/gluster/brick2",
         }
     ]
