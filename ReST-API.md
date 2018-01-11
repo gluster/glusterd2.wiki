@@ -147,6 +147,7 @@ The _volumes_ endpoints will be used to manage volumes in the cluster. All _volu
 	    - *stripe* :  An integer, optional. Represents the stripe count for a stripe volume
 	    - *replica* : An integer, optional. Represents the replica count for a replicate volume. Default to be 1
 	    - *arbiter* : An integer, optional. Represents the arbiter count for an arbiter volume
+	    - *disperse-count* : An integer, optional. Represents the disperse-count for a dispersed volume
 	    - *disperse-data* : An integer, optional. Represents the disperse-data count for a dispersed volume
 	    - *disperse-redundancy* : An integer, optional. Represents the redundancy count for a dispersed volume
 	    - *transport* : A string, optional. Represents the transport type (TCP/RDMA/Both). Default to be TCP
