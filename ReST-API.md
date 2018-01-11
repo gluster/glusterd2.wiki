@@ -144,28 +144,49 @@ The _volumes_ endpoints will be used to manage volumes in the cluster. All _volu
 	- **Parameters** : *None*
 	- **Body** :
 	    - *name* : A string. Name of the volume
-	    - *stripe* :  An integer, optional. Represents the stripe count for a stripe volume
-	    - *replica* : An integer, optional. Represents the replica count for a replicate volume. Default to be 1
-	    - *arbiter* : An integer, optional. Represents the arbiter count for an arbiter volume
-	    - *disperse-count* : An integer, optional. Represents the disperse-count for a dispersed volume
-	    - *disperse-data* : An integer, optional. Represents the disperse-data count for a dispersed volume
-	    - *disperse-redundancy* : An integer, optional. Represents the redundancy count for a dispersed volume
-	    - *transport* : A string, optional. Represents the transport type (TCP/RDMA/Both). Default to be TCP
-	    - *bricks* : An array of strings. Holds list of bricks to be configured for the volume. The semantics of a brick is maintained in the form of IP:brickpath
+            - *subvols* : List of sub volumes
+            - *transport* : A string, optional. Represents the transport type (TCP/RDMA/Both). Default to be TCP
 	    - *flags* : A JSON object with string-boolean key-value pairs, optional. The keys are flags and the values are their state. The default value is false.
-        - Available flags
+
+Available flags
+
           - "reuse_bricks"
           - "allow_root_dir"
           - <need to add others we introduce>
-    - Example :
+
+Each sub volume can have following fields
+
+    - *type* : Sub volume Type, "replicate", "distribute", "disperse" etc
+    - *stripe* :  An integer, optional. Represents the stripe count for a stripe volume
+    - *replica* : An integer, optional. Represents the replica count for a replicate volume. Default to be 1
+    - *arbiter* : An integer, optional. Represents the arbiter count for an arbiter volume
+    - *disperse-count* : An integer, optional. Represents the disperse-count for a dispersed volume
+    - *disperse-data* : An integer, optional. Represents the disperse-data count for a dispersed volume
+    - *disperse-redundancy* : An integer, optional. Represents the redundancy count for a dispersed volume
+    - *bricks* : An array of brick object. Holds list of bricks to be configured for the sub volume.
+
+brick object can have following fields:
+
+    - *nodeid* : Node ID
+    - *path* : Brick directory path
+    - *type* : Optional, To be specified if not default brick type, Example "arbiter"
+
+Example :
+
 ```json
 {
     "name": "test-vol",
-    "replica" : 2,
-    "bricks": [
-        "x.x.x.x:/home/bricks/b1",
-        "y.y.y.y:/home/bricks/b2"
+    "subvols": [
+        {
+            "type": "replicate",
+            "replica": 2,
+            "bricks": [
+                {"nodeid": "1aa7ee28-174e-42d0-8337-41cc1702db89", "path": "/home/bricks/b1"},
+                {"nodeid": "43127542-71e4-4e17-8ac2-aaa8a910b806", "path": "/home/bricks/b2"}
+            ]
+         }
     ],
+    "force": true
 }
 ```
 - **Response**:
