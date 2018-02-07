@@ -304,4 +304,46 @@ Example :
 	- **Status code** : `204 No Content`
 	- **Body** : _Empty_
 
+#### Create option group
+- **Method** : `POST`
+- **Endpoint** : `/volumes/options-group`
+- **Request**:
+	- **Parameters** : *None*
+	- **Body** :
+	    - *name* : A string. Name of the group to be created
+	    - *options* : List of options. Each option must have a name and two values corresponding to the profile being set or unset
+	    - Example :
+```json
+{
+        "name" : "profile.sample",
+        "options" : [{"name": "afr.eager-lock", "onvalue":"on", "offvalue": "off"}]
+}
+```
+
+- **Response**:
+	- **Status code** : `201`
+	- **Body** : A JSON object representing the newly created option group
+
+
+#### Delete option group
+- **Method** : `DELETE`
+- **Endpoint**: `/volumes/options-group/{name}`
+- **Request** :
+	- **Parameters** :
+		- `name` : Name of the group
+	- **Body** : _Empty_
+- **Response** :
+	- **Status code** : `200 OK`
+	- **Body** : _Empty_
+
+#### List option groups
+- **Method** : `GET`
+- **Endpoint**: `/volumes/options-group`
+- **Request** :
+	- **Parameters** : *None*
+	- **Body** : *Empty*
+- **Response** :
+	- **Status code** : `200 OK`
+	- **Body** : A list of all groups currently in the store
+
 [1]: https://github.com/heketi/heketi/wiki/API#authentication
