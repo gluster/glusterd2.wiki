@@ -36,6 +36,7 @@ A step object provides the following information,
 Each step can have its own list of nodes, so that steps can be targeted to specific nodes and provide more flexibility. The list of nodes can also be specified as ALL or LEADER to target all nodes in the transaction or just the leader.
 
 # Taking replace-brick as an example (this is not a 100% correct replace-brick transaction)
+```
 nodes = ["source", "dest"]
 checkdest = Step{Func: CanBrickBeCreated, Undo: nil. Nodes:["dest"]}
 updateVolume = Step{Func: UpdateVolumeWithNewInfo, Undo: RevertToOldVolume, Nodes[LEADER]}
