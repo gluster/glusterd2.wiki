@@ -33,7 +33,7 @@ A step object provides the following information,
 2. The list of nodes the step should be run on.
 3. An undo function that reverts any changes done by the step.
 
-Each step can have its own list of nodes, so that steps can be targeted to specific nodes and provide more flexibility. The list of nodes can also be specified as ALL or LEADER to target all nodes in the transaction or just the leader.
+Each step can have its own list of nodes, so that steps can be targeted to specific nodes and provide more flexibility.
 
 ### Taking replace-brick as an example (this is not a 100% correct replace-brick transaction)
 ```
