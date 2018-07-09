@@ -60,7 +60,7 @@ The _peers_ endpoint will be used to manage peers in the cluster. All _peers_ en
 
 #### Attach peer
 - **Method** : `POST`
-- **Endpoint** : `/peers/`
+- **Endpoint** : `/peers`
 - **Request** :
 	- **Parameters** :  _None_
 	- **Body**:
@@ -113,7 +113,7 @@ The _peers_ endpoint will be used to manage peers in the cluster. All _peers_ en
 
 #### List peers
 - **Method** : `GET`
-- **Endpoint** : `/peers/`
+- **Endpoint** : `/peers`
 - **Request**:
 	- **Parameters** : *None*
 	- **Body** : *Empty*
@@ -137,7 +137,7 @@ The _volumes_ endpoints will be used to manage volumes in the cluster. All _volu
 
 #### Create volume
 - **Method** : `POST`
-- **Endpoint**: `/volumes/`
+- **Endpoint**: `/volumes`
 - **Request**:
 	- **Parameters** : *None*
 	- **Body** :
@@ -255,7 +255,7 @@ Example :
 ```
 #### Get volumes
 - **Method** : `GET`
-- **Endpoint**: `/volumes/`
+- **Endpoint**: `/volumes`
 - **Request** :
 	- **Parameters** : *None*
 	- **Body** : *Empty*
