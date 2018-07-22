@@ -346,4 +346,6 @@ Example :
 	- **Status code** : `200 OK`
 	- **Body** : A list of all groups currently in the store
 
+The detailed endpoints of other APIs are available [here](https://github.com/gluster/glusterd2/blob/master/doc/endpoints.md)
+
 [1]: https://github.com/heketi/heketi/wiki/API#authentication
