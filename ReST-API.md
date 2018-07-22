@@ -11,7 +11,7 @@ The API will use a stateless authentication model using JSON web tokens. This wi
 
 **NOTE**: These APIs are incomplete.
 
-This is the first version of the GD2 ReST API, APIVERSION is **1**. All the endpoints defined below will be prefixed with `/v<API_VERSION>` unless otherwise mentioned.
+This is the first version of the GD2 ReST API, APIVERSION is **1**. All the endpoints defined below will be prefixed with `/v<API_VERSION>` unless otherwise mentioned. While this page talks about the basic peer and volume management APIs in detail, the rest of the API endpoints and their details can be found [here.](https://github.com/gluster/glusterd2/blob/master/doc/endpoints.md)
 
 GD2 uses JSON as its data serialization format.
 
@@ -345,7 +345,5 @@ Example :
 - **Response** :
 	- **Status code** : `200 OK`
 	- **Body** : A list of all groups currently in the store
-
-The detailed endpoints of other APIs are available [here](https://github.com/gluster/glusterd2/blob/master/doc/endpoints.md)
 
 [1]: https://github.com/heketi/heketi/wiki/API#authentication
